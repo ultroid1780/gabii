@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funny Yes/No Website</title>
+  <style>
+    :root {
+      --color-primary: #4CAF50;
+      --color-primary-hover: #45a049;
+      --color-error: #f44336;
+      --color-error-hover: #da190b;
+      --color-success: #2e7d32;
+    }
+
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-container {
+      position: relative;
+      width: 300px;
+      height: 100px;
+      display: flex;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s ease, transform 0.15s ease;
+      position: absolute;
+      font-weight: bold;
+      top: 20px;
+    }
+
+    #yesBtn {
+      background-color: var(--color-primary);
+      color: white;
+      left: 20px;
+    }
+
+    #yesBtn:hover {
+      background-color: var(--color-primary-hover);
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background-color: var(--color-error);
+      color: white;
+      left: 150px;
+    }
+
+    #noBtn:hover {
+      background-color: var(--color-error-hover);
+    }
+
+    #thankYouMsg {
+      font-size: 28px;
+      margin-top: 40px;
+      color: var(--color-success);
+      display: none;
+      animation: slideIn 0.6s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey Gabi, Would you like to meet me in evening?</h1>
+
+  <div class="btn-container">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="thankYouMsg">Thank you and Let's Plan 😊</div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const thankYouMsg = document.getElementById('thankYouMsg');
+
+    // Show thank you for Yes
+    yesBtn.addEventListener('click', () => {
+      thankYouMsg.style.display = 'block';
+    });
+
+    // Make No button dodge smoothly and stay on screen
+    noBtn.addEventListener('mouseenter', () => {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.clientWidth - padding;
+      const maxY = window.innerHeight - noBtn.clientHeight - padding;
+      
+      // Generate random position ensuring it stays within bounds
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      
+      // Clamp values to ensure button stays visible
+      const finalX = Math.max(0, Math.min(x, maxX));
+      const finalY = Math.max(0, Math.min(y, maxY));
+      
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = finalX + 'px';
+      noBtn.style.top = finalY + 'px';
+    });
+  </script>
+</body>
+</html>
